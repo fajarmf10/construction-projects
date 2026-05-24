@@ -1,6 +1,7 @@
 import angular from 'angular';
 import { ApiError, ListParams, ListResult, Project } from '../../types';
 import template from './projects-page.template.html';
+import './projects-page.css';
 
 type ProjectsService = {
   listProjects(params: ListParams): angular.IPromise<ListResult>;

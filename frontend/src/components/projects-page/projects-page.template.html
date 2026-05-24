@@ -39,28 +39,30 @@
     </span>
   </div>
 
-  <table class="pp-table" ng-if="$ctrl.projects.length > 0">
-    <thead>
-      <tr>
-        <th>Project Name</th>
-        <th>Company</th>
-        <th>Start</th>
-        <th>End</th>
-        <th class="pp-right">Value</th>
-        <th>Area</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr ng-repeat="project in $ctrl.projects track by $index">
-        <td>{{project.project_name}}</td>
-        <td>{{project.company}}</td>
-        <td>{{$ctrl.formatDate(project.project_start)}}</td>
-        <td>{{$ctrl.formatDate(project.project_end)}}</td>
-        <td class="pp-right">{{$ctrl.formatGbp(project.project_value)}}</td>
-        <td>{{project.area}}</td>
-      </tr>
-    </tbody>
-  </table>
+  <div class="pp-table-wrap" ng-if="$ctrl.projects.length > 0">
+    <table class="pp-table">
+      <thead>
+        <tr>
+          <th>Project Name</th>
+          <th>Company</th>
+          <th>Start</th>
+          <th>End</th>
+          <th class="pp-right">Value</th>
+          <th>Area</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="project in $ctrl.projects track by $index">
+          <td>{{project.project_name}}</td>
+          <td>{{project.company}}</td>
+          <td>{{$ctrl.formatDate(project.project_start)}}</td>
+          <td>{{$ctrl.formatDate(project.project_end)}}</td>
+          <td class="pp-right">{{$ctrl.formatGbp(project.project_value)}}</td>
+          <td>{{project.area}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
   <div
     class="pp-empty"
