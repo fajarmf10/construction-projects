@@ -1,0 +1,91 @@
+<section class="pp-root">
+  <header class="pp-header">
+    <h1>Construction Projects</h1>
+  </header>
+
+  <div class="pp-filters">
+    <input
+      type="text"
+      class="pp-input"
+      placeholder="Search project name"
+      ng-model="$ctrl.search"
+      ng-change="$ctrl.onFilterChange()"
+    >
+
+    <select
+      class="pp-select"
+      ng-model="$ctrl.selectedArea"
+      ng-change="$ctrl.onFilterChange()"
+    >
+      <option value="">All areas</option>
+      <option ng-repeat="area in $ctrl.areas track by $index" value="{{area}}">
+        {{area}}
+      </option>
+    </select>
+
+    <button class="pp-btn" type="button" ng-click="$ctrl.onSearchClick()">
+      Search
+    </button>
+  </div>
+
+  <div class="pp-status" ng-if="$ctrl.errorMessage">
+    <span class="pp-error">{{$ctrl.errorMessage}}</span>
+  </div>
+
+  <div class="pp-status" ng-if="!$ctrl.errorMessage">
+    <span ng-if="$ctrl.loading">Loading...</span>
+    <span ng-if="!$ctrl.loading">
+      Showing {{$ctrl.projects.length}} of {{$ctrl.total}} projects
+    </span>
+  </div>
+
+  <table class="pp-table" ng-if="$ctrl.projects.length > 0">
+    <thead>
+      <tr>
+        <th>Project Name</th>
+        <th>Company</th>
+        <th>Start</th>
+        <th>End</th>
+        <th class="pp-right">Value</th>
+        <th>Area</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr ng-repeat="project in $ctrl.projects track by $index">
+        <td>{{project.project_name}}</td>
+        <td>{{project.company}}</td>
+        <td>{{$ctrl.formatDate(project.project_start)}}</td>
+        <td>{{$ctrl.formatDate(project.project_end)}}</td>
+        <td class="pp-right">{{$ctrl.formatGbp(project.project_value)}}</td>
+        <td>{{project.area}}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div
+    class="pp-empty"
+    ng-if="!$ctrl.loading && !$ctrl.errorMessage && $ctrl.projects.length === 0"
+  >
+    No projects found.
+  </div>
+
+  <nav class="pp-pagination" ng-if="$ctrl.total > 0">
+    <button type="button" ng-click="$ctrl.prevPage()" ng-disabled="$ctrl.page <= 1">
+      Prev
+    </button>
+    <span>Page {{$ctrl.page}} of {{$ctrl.totalPages()}}</span>
+    <button type="button" ng-click="$ctrl.nextPage()" ng-disabled="$ctrl.page >= $ctrl.totalPages()">
+      Next
+    </button>
+
+    <label class="pp-per-page">
+      Per page:
+      <select ng-model="$ctrl.perPage" ng-change="$ctrl.onPerPageChange()">
+        <option ng-value="10">10</option>
+        <option ng-value="25">25</option>
+        <option ng-value="50">50</option>
+        <option ng-value="100">100</option>
+      </select>
+    </label>
+  </nav>
+</section>
